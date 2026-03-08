@@ -1,0 +1,311 @@
+.landing-page {
+  --bg-0: #040404;
+  --bg-1: #090909;
+  --bg-2: #141414;
+  --line: rgba(255, 255, 255, 0.08);
+  --text-1: #f4f4f4;
+  --text-2: #c7c7c7;
+  --accent: #ffffff;
+
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: radial-gradient(circle at 20% 20%, #191919, transparent 45%),
+    radial-gradient(circle at 80% 0%, #101010, transparent 46%),
+    linear-gradient(180deg, var(--bg-1), var(--bg-0));
+  color: var(--text-1);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem clamp(1rem, 2vw, 2rem);
+}
+
+.landing-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.landing-nebula {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(58px);
+  opacity: 0.38;
+  animation: drift 14s ease-in-out infinite;
+}
+
+.landing-nebula-a {
+  width: 36rem;
+  height: 36rem;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.2), transparent 62%);
+  top: -18%;
+  left: -8%;
+}
+
+.landing-nebula-b {
+  width: 28rem;
+  height: 28rem;
+  background: radial-gradient(circle, rgba(210, 210, 210, 0.22), transparent 60%);
+  bottom: -20%;
+  right: 4%;
+  animation-duration: 18s;
+}
+
+.landing-nebula-c {
+  width: 22rem;
+  height: 22rem;
+  background: radial-gradient(circle, rgba(245, 245, 245, 0.16), transparent 65%);
+  top: 42%;
+  left: 52%;
+  animation-duration: 20s;
+}
+
+.landing-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: radial-gradient(circle at center, black 45%, transparent 100%);
+}
+
+.landing-stars {
+  position: absolute;
+  inset: 0;
+}
+
+.landing-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 9px rgba(255, 255, 255, 0.6);
+  animation: twinkle ease-in-out infinite;
+}
+
+.landing-header,
+.landing-main,
+.landing-footer {
+  position: relative;
+  z-index: 2;
+}
+
+.landing-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.landing-logo {
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: var(--text-2);
+}
+
+.landing-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.landing-main {
+  flex: 1;
+  width: min(100%, 72rem);
+  margin: 2.5rem auto 1rem;
+  display: grid;
+  gap: 1.25rem;
+  align-content: center;
+}
+
+.landing-hero {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(145deg, rgba(8, 8, 8, 0.86), rgba(11, 11, 11, 0.66));
+  backdrop-filter: blur(10px);
+  border-radius: 28px;
+  padding: clamp(1.4rem, 4vw, 3.5rem);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 22px 55px rgba(0, 0, 0, 0.35);
+}
+
+.landing-kicker {
+  font-size: 0.76rem;
+  color: #e2e2e2;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.landing-hero h1 {
+  font-size: clamp(2rem, 5vw, 4.4rem);
+  line-height: 1.04;
+  max-width: 14ch;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.landing-hero h1 span {
+  display: block;
+  color: #d3d3d3;
+}
+
+.landing-subtitle {
+  margin-top: 1.25rem;
+  max-width: 60ch;
+  color: var(--text-2);
+  font-size: clamp(0.98rem, 1.7vw, 1.12rem);
+}
+
+.landing-actions {
+  margin-top: 1.8rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.story-card {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 22px;
+  background: rgba(7, 7, 7, 0.74);
+  padding: clamp(1rem, 2.2vw, 1.5rem);
+  transition: transform 250ms ease, border-color 250ms ease, background-color 250ms ease;
+}
+
+.story-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(9, 9, 9, 0.88);
+}
+
+.story-card h2 {
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f0f0f0;
+}
+
+.story-card p {
+  margin-top: 0.65rem;
+  color: var(--text-2);
+  line-height: 1.65;
+  max-width: 74ch;
+}
+
+.link-solid,
+.link-outline,
+.link-ghost {
+  border-radius: 999px;
+  transition: transform 220ms ease, box-shadow 220ms ease, background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+  text-decoration: none;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.link-solid {
+  background: #f0f0f0;
+  color: #050505;
+  font-weight: 700;
+  padding: 0.65rem 1.2rem;
+  border: 1px solid transparent;
+  box-shadow: 0 10px 24px rgba(255, 255, 255, 0.14);
+}
+
+.link-solid:hover {
+  transform: translateY(-2px);
+  background: #ffffff;
+  box-shadow: 0 14px 26px rgba(255, 255, 255, 0.22);
+}
+
+.link-outline {
+  padding: 0.65rem 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #ededed;
+}
+
+.link-outline:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.link-ghost {
+  color: #d9d9d9;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid transparent;
+}
+
+.link-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.landing-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  color: #b7b7b7;
+  font-size: 0.74rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.9rem 0 0.25rem;
+}
+
+.fade-slide {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fadeSlide 720ms cubic-bezier(0.21, 1, 0.34, 1) forwards;
+}
+
+@keyframes fadeSlide {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.75);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(20px, -18px, 0);
+  }
+}
+
+@media (max-width: 700px) {
+  .landing-page {
+    padding: 1rem;
+  }
+
+  .landing-header {
+    gap: 1rem;
+  }
+
+  .landing-nav {
+    gap: 0.5rem;
+  }
+
+  .landing-main {
+    margin-top: 1.2rem;
+  }
+
+  .landing-footer {
+    flex-direction: column;
+    gap: 0.35rem;
+    align-items: flex-start;
+  }
+}
